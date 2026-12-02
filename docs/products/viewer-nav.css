@@ -14,3 +14,39 @@
 
 .demo-home-link:hover { background: #294662; }
 .demo-home-link:focus-visible { outline: 2px solid #9fcfff; outline-offset: 3px; }
+
+.selected-part {
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.selected-part::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #f2f6fa;
+  border-radius: 50%;
+  background: #3b75b5;
+  transform: translate(-50%, -50%);
+}
+
+.selected-part span {
+  position: absolute;
+  left: var(--label-offset, 0px);
+  bottom: 12px;
+  width: max-content;
+  max-width: min(15rem, calc(100vw - 3rem));
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #7794b0;
+  border-radius: 0.4rem;
+  background: #172534;
+  color: #f2f6fa;
+  box-shadow: 0 3px 12px #0004;
+  font: 500 0.875rem/1.25 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+}
+
+.selected-part--below span { top: 12px; bottom: auto; }
