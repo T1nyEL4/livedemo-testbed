@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore interactive 3D reconstructions of the Sirius 7 radial engine and Tissot T-Complication Squelette.">
   <title>MakeTwin · Your Digital Product Explorer</title>
-  <link rel="icon" href="./photos/symbol.svg" type="image/svg+xml">
+  <link rel="icon" href="./photos/maketwin-logo.png" type="image/png">
   <link rel="stylesheet" href="./home.css">
   <script>
     try {
-      const introKey = 'maketwin-intro-v1';
+      const introKey = 'maketwin-intro-v5';
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem(introKey)) {
         sessionStorage.setItem(introKey, 'played');
         document.documentElement.classList.add('intro-playing');
@@ -25,7 +25,7 @@
   <div class="site-shell" id="homepage">
     <header class="site-header">
       <a class="brand" href="./" aria-label="MakeTwin home">
-        <img class="brand-symbol" src="./photos/symbol.svg" alt="" width="169" height="149">
+        <img class="brand-symbol" src="./photos/maketwin-logo.png" alt="" width="1500" height="1220">
         <img class="brand-wordmark" src="./photos/wordmark.webp" alt="" width="1024" height="173">
       </a>
     </header>
@@ -82,18 +82,41 @@
         </section>
       </div>
     </main>
+    <footer class="site-footer">
+      <p>The 3D models presented on this site are independently developed recreations that reflect MakeTwin's interpretation of the original products. The recreations were produced without a license from the original manufacturers. References to product names are for identification purposes only and do not imply affiliation, sponsorship, or endorsement.</p>
+    </footer>
   </div>
 
   <div class="intro" hidden>
     <button class="intro-skip" type="button">Skip intro</button>
     <div class="intro-lockup" aria-hidden="true">
       <div class="intro-symbol">
-        <img class="intro-layer" data-layer="base" src="./photos/logo-base.svg" alt="" width="169" height="149">
-        <img class="intro-layer" data-layer="top" src="./photos/logo-top.svg" alt="" width="169" height="149">
-        <img class="intro-layer" data-layer="middle" src="./photos/logo-middle.svg" alt="" width="169" height="149">
-        <img class="intro-layer" data-layer="bottom" src="./photos/logo-bottom.svg" alt="" width="169" height="149">
+        <img class="intro-symbol-final" src="./photos/maketwin-logo.svg" alt="" width="321" height="262">
+        <svg class="intro-symbol-drawing" viewBox="0 0 321 262">
+          <defs>
+            <clipPath id="intro-dark-half">
+              <path d="M0 0H160V148L144 163V262H0Z"/>
+            </clipPath>
+            <mask id="intro-first-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="321" height="262">
+              <path id="intro-first-pen" class="intro-pen" pathLength="1" d="M186 9H259C249 60 221 123 154 168" stroke="white" stroke-width="32"/>
+            </mask>
+            <clipPath id="intro-second-reveal" clipPathUnits="userSpaceOnUse">
+              <rect id="intro-second-tip" x="0" y="0" width="321" height="262" transform="translate(0 -236)"/>
+            </clipPath>
+            <mask id="intro-first-split" maskUnits="userSpaceOnUse" x="0" y="0" width="321" height="262" style="mask-type: luminance">
+              <rect width="321" height="262" fill="white"/>
+              <!-- The descending clip edge draws the second stroke and carves this gap. -->
+              <path d="M231 32L247 86L225 135L205 82Z" fill="black" clip-path="url(#intro-second-reveal)"/>
+            </mask>
+          </defs>
+          <image class="intro-dark" href="./photos/maketwin-logo.svg" width="321" height="262" clip-path="url(#intro-dark-half)"/>
+          <g mask="url(#intro-first-reveal)">
+            <image class="intro-stroke-art" href="./photos/first-stroke.svg" x="150.18" y="0.54" width="112.96" height="172.44" mask="url(#intro-first-split)"/>
+          </g>
+          <image class="intro-stroke-art" href="./photos/second-stroke.svg" x="200.38" y="27.16" width="120.96" height="234.42" clip-path="url(#intro-second-reveal)"/>
+        </svg>
       </div>
-      <img class="intro-wordmark" data-layer="wordmark" src="./photos/wordmark.webp" alt="" width="1024" height="173">
+      <img class="intro-wordmark" src="./photos/wordmark.webp" alt="" width="1024" height="173">
     </div>
     <div class="selection-box" aria-hidden="true"></div>
     <svg class="intro-cursor" aria-hidden="true" width="25" height="29" viewBox="0 0 25 29" fill="none">

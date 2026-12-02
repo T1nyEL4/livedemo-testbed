@@ -7,10 +7,35 @@ if (root.classList.contains('intro-playing')) {
   });
 }
 
+const workflowCards = document.querySelectorAll('.workflow-step');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    let delay = 0;
+    for (const card of workflowCards) {
+      if (!entries.some(entry => entry.target === card && entry.isIntersecting)) continue;
+      card.style.setProperty('--reveal-delay', delay + 'ms');
+      card.classList.remove('workflow-step-pending');
+      observer.unobserve(card);
+      delay += 150;
+    }
+  }, { threshold: 0.18 });
+
+  for (const card of workflowCards) {
+    card.classList.add('workflow-step-pending');
+    observer.observe(card);
+  }
+  root.classList.add('workflow-reveal');
+}
+
 async function playIntro() {
   const stage = document.querySelector('.intro');
   const lockup = stage.querySelector('.intro-lockup');
   const symbol = stage.querySelector('.intro-symbol');
+  const darkTwin = symbol.querySelector('.intro-dark');
+  const firstStroke = symbol.querySelector('#intro-first-pen');
+  const secondTip = symbol.querySelector('#intro-second-tip');
+  const finalSymbol = symbol.querySelector('.intro-symbol-final');
+  const drawing = symbol.querySelector('.intro-symbol-drawing');
   const wordmark = stage.querySelector('.intro-wordmark');
   const cursor = stage.querySelector('.intro-cursor');
   const box = stage.querySelector('.selection-box');
@@ -47,24 +72,8 @@ async function playIntro() {
     return 'translate(' + point.x + 'px, ' + point.y + 'px)';
   }
 
-  function selection(layer, bounds) {
-    const element = stage.querySelector('[data-layer="' + layer + '"]');
-    if (!bounds) return { element, rect: element.getBoundingClientRect() };
-
-    // The four SVG layers share the 169 × 149 Affinity artboard.
-    const area = symbol.getBoundingClientRect();
-    return {
-      element,
-      rect: {
-        left: area.left + bounds.x / 169 * area.width,
-        top: area.top + bounds.y / 149 * area.height,
-        width: bounds.width / 169 * area.width,
-        height: bounds.height / 149 * area.height,
-      },
-    };
-  }
-
-  async function drawBox({ element, rect }) {
+  async function drawBox(element) {
+    const rect = element.getBoundingClientRect();
     const padding = 5;
     const start = { x: rect.left - padding, y: rect.top - padding };
     const width = rect.width + 2 * padding;
@@ -89,12 +98,13 @@ async function playIntro() {
         { transform: 'scale(1)', opacity: 1 },
       ], 420, { easing: settle }),
       animate(cursor, [{ transform: at(start) }, { transform: at(end) }], 420, { easing: settle }),
+      animate(element, [
+        { opacity: 1, clipPath: 'inset(0 100% 0 0)' },
+        { opacity: 1, clipPath: 'inset(0 0% 0 0)' },
+      ], 420, { easing: settle }),
     ]);
 
-    await Promise.all([
-      animate(element, [{ opacity: 0 }, { opacity: 1 }], 185, { easing: 'ease-out' }),
-      animate(box, [{ opacity: 1 }, { opacity: 0 }], 205, { delay: 85 }),
-    ]);
+    await animate(box, [{ opacity: 1 }, { opacity: 0 }], 205, { delay: 85 });
     cursorPosition = end;
   }
 
@@ -106,35 +116,46 @@ async function playIntro() {
   stage.hidden = false;
 
   try {
-    await Promise.all(Array.from(lockup.querySelectorAll('img'), image => image.decode()));
+    const strokeImages = Array.from(drawing.querySelectorAll('.intro-stroke-art'), artwork => {
+      const image = new Image();
+      image.src = artwork.getAttribute('href');
+      return image;
+    });
+    await Promise.all([finalSymbol, wordmark, ...strokeImages].map(image => image.decode()));
     signal.throwIfAborted();
 
     const icon = symbol.getBoundingClientRect();
-    const centeredBase = at({
-      x: innerWidth / 2 - (icon.left + icon.width * 63.6 / 169),
-      y: innerHeight / 2 - (icon.top + icon.height * 65.1 / 149),
+    const centeredSymbol = at({
+      x: innerWidth / 2 - (icon.left + icon.width * 79 / 321),
+      y: innerHeight / 2 - (icon.top + icon.height / 2),
     });
 
-    lockup.style.transform = centeredBase;
-    await animate(stage.querySelector('[data-layer="base"]'), [
-      { opacity: 0, transform: 'scale(0.92)' },
-      { opacity: 1, transform: 'scale(1)' },
+    lockup.style.transform = centeredSymbol;
+    await animate(darkTwin, [
+      { opacity: 0 },
+      { opacity: 1 },
     ], 420, { easing: settle });
 
     await animate(lockup, [
-      { transform: centeredBase },
+      { transform: centeredSymbol },
       { transform: 'translate(0, 0)' },
     ], 500, { delay: 110, easing: settle });
 
+    const writeStroke = [
+      { strokeDashoffset: 1 },
+      { strokeDashoffset: 0 },
+    ];
+    const penMotion = 'cubic-bezier(0.35, 0, 0.65, 1)';
+    await animate(firstStroke, writeStroke, 860, { easing: penMotion });
+    await animate(secondTip, [
+      { transform: 'translateY(-236px)' },
+      { transform: 'translateY(0)' },
+    ], 680, { easing: penMotion });
+    await animate(finalSymbol, [{ opacity: 0 }, { opacity: 1 }], 160, { easing: settle });
+    drawing.style.visibility = 'hidden';
+
     cursorPosition = { x: innerWidth / 2 + icon.width * 0.53, y: icon.top - 22, opacity: 0 };
-    for (const [layer, bounds] of [
-      ['top', { x: 43, y: 21, width: 126, height: 53 }],
-      ['middle', { x: 41, y: 65, width: 128, height: 42 }],
-      ['bottom', { x: 42, y: 96, width: 127, height: 53 }],
-      ['wordmark'],
-    ]) {
-      await drawBox(selection(layer, bounds));
-    }
+    await drawBox(wordmark);
 
     await animate(cursor, [{ opacity: 1 }, { opacity: 0 }], 150);
     const from = lockup.getBoundingClientRect();

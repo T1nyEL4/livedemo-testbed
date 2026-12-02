@@ -106,6 +106,14 @@ export function startGuide({file, viewer, labelLayer, onReady, onChange, onError
     try { views = await (await fetch('camera-views.json')).json(); } catch {}
     for (const p of state.manifest.parts || []) partNames[p.id] = p.label || pretty(p.id);
     state.guides = state.manifest.guides || [];
+    for (const guide of state.guides) {
+      const offset = guide.clipStartSeconds;
+      const clip = gltf.animations.find(item => item.name === guide.clip);
+      if (clip && offset > 0) {
+        for (const track of clip.tracks) track.shift(-offset);
+        clip.duration -= offset;
+      }
+    }
     state.clips = gltf.animations;
     state.director = createCameraDirector({THREE, camera, controls, root, views, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches});
     state.player = createGuidePlayer({THREE, mixer: new THREE.AnimationMixer(root), root, clips: gltf.animations, guides: state.guides,

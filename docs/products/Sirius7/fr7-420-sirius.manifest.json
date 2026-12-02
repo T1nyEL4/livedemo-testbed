@@ -3148,11 +3148,11 @@
       "initialState": "assembled_rest",
       "steps": [
         {
-          "id": "whole",
-          "instruction": "Seven cylinders share one crankshaft. Hidden geometry is estimated; this is an explanatory exhibit.",
+          "id": "shared_cycle",
+          "instruction": "One crank angle coordinates every piston through one master rod and six links. Motion speed is illustrative.",
           "startSeconds": 0.0,
-          "actionEndSeconds": 1.0,
-          "endSeconds": 3.0,
+          "actionEndSeconds": 12.0,
+          "endSeconds": 13.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3161,26 +3161,6 @@
           ],
           "pauseAfter": false,
           "motionStartSeconds": 0.0,
-          "camera": {
-            "view": "isometric",
-            "padding": 1.18,
-            "transitionSeconds": 0
-          }
-        },
-        {
-          "id": "shared_cycle",
-          "instruction": "One crank angle coordinates every piston through one master rod and six links. Motion speed is illustrative.",
-          "startSeconds": 3.0,
-          "actionEndSeconds": 15.0,
-          "endSeconds": 16.0,
-          "evidence": [
-            {
-              "source": "manual.pdf",
-              "locator": "PDF page 1, exploded FR7-420 engine and numbered component list"
-            }
-          ],
-          "pauseAfter": false,
-          "motionStartSeconds": 3.0,
           "camera": {
             "view": "front",
             "azimuth": -25,
@@ -3192,9 +3172,9 @@
         {
           "id": "release_front",
           "instruction": "Release the outer screws first. The separation shown here is an illustrative layout, not a service procedure.",
-          "startSeconds": 16.0,
-          "actionEndSeconds": 17.0,
-          "endSeconds": 17.5,
+          "startSeconds": 13.0,
+          "actionEndSeconds": 14.0,
+          "endSeconds": 14.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3202,7 +3182,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 16.0,
+          "motionStartSeconds": 13.0,
           "camera": {
             "view": "front",
             "azimuth": -18,
@@ -3227,9 +3207,9 @@
         {
           "id": "clear_prop",
           "instruction": "Move the front drive hardware clear. Key and fastener geometry is simplified.",
-          "startSeconds": 17.5,
-          "actionEndSeconds": 19.5,
-          "endSeconds": 20.0,
+          "startSeconds": 14.5,
+          "actionEndSeconds": 16.5,
+          "endSeconds": 17.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3237,7 +3217,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 17.5,
+          "motionStartSeconds": 14.5,
           "camera": {
             "view": "right",
             "azimuth": 55,
@@ -3258,9 +3238,9 @@
         {
           "id": "nose",
           "instruction": "The hollow nose exposes the front layer while the outer hardware stays clear.",
-          "startSeconds": 20.0,
-          "actionEndSeconds": 22.0,
-          "endSeconds": 22.5,
+          "startSeconds": 17.0,
+          "actionEndSeconds": 19.0,
+          "endSeconds": 19.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3268,7 +3248,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 20.0,
+          "motionStartSeconds": 17.0,
           "camera": {
             "view": "right",
             "azimuth": 55,
@@ -3288,9 +3268,9 @@
         {
           "id": "plate",
           "instruction": "A separate front plate surrounds the shaft.",
-          "startSeconds": 22.5,
-          "actionEndSeconds": 24.0,
-          "endSeconds": 24.5,
+          "startSeconds": 19.5,
+          "actionEndSeconds": 21.0,
+          "endSeconds": 21.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3298,7 +3278,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 22.5,
+          "motionStartSeconds": 19.5,
           "camera": {
             "view": "right",
             "azimuth": 50,
@@ -3318,9 +3298,9 @@
         {
           "id": "cam_layer",
           "instruction": "Cam parts and follower geometry are schematic. Exact valve timing and gear ratio are unknown.",
-          "startSeconds": 24.5,
-          "actionEndSeconds": 26.0,
-          "endSeconds": 27.0,
+          "startSeconds": 21.5,
+          "actionEndSeconds": 23.0,
+          "endSeconds": 24.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3328,7 +3308,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 24.5,
+          "motionStartSeconds": 21.5,
           "camera": {
             "view": "front",
             "azimuth": 40,
@@ -3350,9 +3330,9 @@
         {
           "id": "working_connection",
           "instruction": "The crankpin carries the master rod. Its six articulated pivots guide the other pistons inside their liners.",
-          "startSeconds": 27.0,
-          "actionEndSeconds": 39.0,
-          "endSeconds": 42.0,
+          "startSeconds": 24.0,
+          "actionEndSeconds": 36.0,
+          "endSeconds": 39.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3360,7 +3340,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 27.0,
+          "motionStartSeconds": 24.0,
           "camera": {
             "view": "front",
             "azimuth": 35,
@@ -3406,9 +3386,9 @@
         {
           "id": "release_caps",
           "instruction": "Release the top cover screws before lifting the covers.",
-          "startSeconds": 42.0,
-          "actionEndSeconds": 43.0,
-          "endSeconds": 43.5,
+          "startSeconds": 39.0,
+          "actionEndSeconds": 40.0,
+          "endSeconds": 40.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3416,7 +3396,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 42.0,
+          "motionStartSeconds": 39.0,
           "camera": {
             "view": "top",
             "azimuth": -35,
@@ -3437,9 +3417,9 @@
         {
           "id": "top_cylinder",
           "instruction": "Two valves, spring stacks and rocker arms serve this cylinder. The valve train stays static because timing is undocumented.",
-          "startSeconds": 43.5,
-          "actionEndSeconds": 45.5,
-          "endSeconds": 48.5,
+          "startSeconds": 40.5,
+          "actionEndSeconds": 42.5,
+          "endSeconds": 45.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3447,7 +3427,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 43.5,
+          "motionStartSeconds": 40.5,
           "camera": {
             "view": "front",
             "azimuth": -30,
@@ -3473,9 +3453,9 @@
         {
           "id": "reseat_caps",
           "instruction": "Return the covers over the rocker assemblies.",
-          "startSeconds": 48.5,
-          "actionEndSeconds": 50.5,
-          "endSeconds": 51.0,
+          "startSeconds": 45.5,
+          "actionEndSeconds": 47.5,
+          "endSeconds": 48.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3483,7 +3463,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 48.5,
+          "motionStartSeconds": 45.5,
           "camera": {
             "view": "front",
             "azimuth": -30,
@@ -3509,9 +3489,9 @@
         {
           "id": "secure_caps",
           "instruction": "Return the cover screws to their receiving bores.",
-          "startSeconds": 51.0,
-          "actionEndSeconds": 52.0,
-          "endSeconds": 52.5,
+          "startSeconds": 48.0,
+          "actionEndSeconds": 49.0,
+          "endSeconds": 49.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3519,7 +3499,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 51.0,
+          "motionStartSeconds": 48.0,
           "camera": {
             "view": "top",
             "azimuth": -35,
@@ -3540,9 +3520,9 @@
         {
           "id": "restore_cams",
           "instruction": "Restore the inner cam stack with the outer shells held clear.",
-          "startSeconds": 52.5,
-          "actionEndSeconds": 54.0,
-          "endSeconds": 54.5,
+          "startSeconds": 49.5,
+          "actionEndSeconds": 51.0,
+          "endSeconds": 51.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3550,7 +3530,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 52.5,
+          "motionStartSeconds": 49.5,
           "camera": {
             "view": "front",
             "azimuth": 40,
@@ -3572,9 +3552,9 @@
         {
           "id": "restore_plate",
           "instruction": "Return the front plate.",
-          "startSeconds": 54.5,
-          "actionEndSeconds": 56.0,
-          "endSeconds": 56.5,
+          "startSeconds": 51.5,
+          "actionEndSeconds": 53.0,
+          "endSeconds": 53.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3582,7 +3562,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 54.5,
+          "motionStartSeconds": 51.5,
           "camera": {
             "view": "right",
             "azimuth": 50,
@@ -3602,9 +3582,9 @@
         {
           "id": "restore_nose",
           "instruction": "Return the front housing and its bearing.",
-          "startSeconds": 56.5,
-          "actionEndSeconds": 58.5,
-          "endSeconds": 59.0,
+          "startSeconds": 53.5,
+          "actionEndSeconds": 55.5,
+          "endSeconds": 56.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3612,7 +3592,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 56.5,
+          "motionStartSeconds": 53.5,
           "camera": {
             "view": "right",
             "azimuth": 55,
@@ -3632,9 +3612,9 @@
         {
           "id": "restore_prop",
           "instruction": "Return the drive hardware.",
-          "startSeconds": 59.0,
-          "actionEndSeconds": 61.0,
-          "endSeconds": 61.5,
+          "startSeconds": 56.0,
+          "actionEndSeconds": 58.0,
+          "endSeconds": 58.5,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3642,7 +3622,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 59.0,
+          "motionStartSeconds": 56.0,
           "camera": {
             "view": "right",
             "azimuth": 55,
@@ -3663,9 +3643,9 @@
         {
           "id": "secure_front",
           "instruction": "Seat the front screws. All physical reveal joints are now at rest.",
-          "startSeconds": 61.5,
-          "actionEndSeconds": 62.5,
-          "endSeconds": 63.0,
+          "startSeconds": 58.5,
+          "actionEndSeconds": 59.5,
+          "endSeconds": 60.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3673,7 +3653,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 61.5,
+          "motionStartSeconds": 58.5,
           "camera": {
             "view": "front",
             "azimuth": -18,
@@ -3698,9 +3678,9 @@
         {
           "id": "every_component",
           "instruction": "All 448 modeled components separate individually. Outer hardware moves first, followed by cylinders, the mechanism and fine internal stacks.",
-          "startSeconds": 63.0,
-          "actionEndSeconds": 73.0,
-          "endSeconds": 78.0,
+          "startSeconds": 60.0,
+          "actionEndSeconds": 70.0,
+          "endSeconds": 75.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3708,7 +3688,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 63.0,
+          "motionStartSeconds": 60.0,
           "camera": {
             "view": "isometric",
             "azimuth": -22,
@@ -3720,9 +3700,9 @@
         {
           "id": "cylinder_stack",
           "instruction": "Trace one cylinder: liner, piston ring, head, valve springs, split cotters and seals. Hidden details are illustrative.",
-          "startSeconds": 78.0,
-          "actionEndSeconds": 79.0,
-          "endSeconds": 84.0,
+          "startSeconds": 75.0,
+          "actionEndSeconds": 76.0,
+          "endSeconds": 81.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3730,7 +3710,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 78.0,
+          "motionStartSeconds": 75.0,
           "camera": {
             "view": "front",
             "azimuth": -18,
@@ -3798,9 +3778,9 @@
         {
           "id": "core_stack",
           "instruction": "Inspect the master hub, six link pins and retainers. This layout shows relationships; exploded rods are not a running mechanism.",
-          "startSeconds": 84.0,
-          "actionEndSeconds": 85.0,
-          "endSeconds": 89.0,
+          "startSeconds": 81.0,
+          "actionEndSeconds": 82.0,
+          "endSeconds": 86.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3808,7 +3788,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 84.0,
+          "motionStartSeconds": 81.0,
           "camera": {
             "view": "front",
             "azimuth": 25,
@@ -3854,9 +3834,9 @@
         {
           "id": "restore_all",
           "instruction": "Reverse the same staged layout: fine internals return first, then the mechanism, cylinders and exterior.",
-          "startSeconds": 89.0,
-          "actionEndSeconds": 99.0,
-          "endSeconds": 101.0,
+          "startSeconds": 86.0,
+          "actionEndSeconds": 96.0,
+          "endSeconds": 98.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3864,7 +3844,7 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 89.0,
+          "motionStartSeconds": 86.0,
           "camera": {
             "view": "isometric",
             "azimuth": -22,
@@ -3876,9 +3856,9 @@
         {
           "id": "restored",
           "instruction": "Every component returns to its original seat. The shared linkage runs again in the complete machine.",
-          "startSeconds": 101.0,
-          "actionEndSeconds": 113.0,
-          "endSeconds": 115.0,
+          "startSeconds": 98.0,
+          "actionEndSeconds": 110.0,
+          "endSeconds": 112.0,
           "evidence": [
             {
               "source": "manual.pdf",
@@ -3886,14 +3866,15 @@
             }
           ],
           "pauseAfter": false,
-          "motionStartSeconds": 101.0,
+          "motionStartSeconds": 98.0,
           "camera": {
             "view": "isometric",
             "padding": 1.18,
             "transitionSeconds": 0
           }
         }
-      ]
+      ],
+      "clipStartSeconds": 3.0
     }
   ],
   "clipCameras": {

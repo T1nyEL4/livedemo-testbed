@@ -8,7 +8,26 @@ function createGuidePlayer({THREE,mixer,root,clips,guides=[],clipCameras={},cont
   const baseline=[];
   // Exported rest is authoritative, including non-joint animation channels.
   root.traverse(o=>baseline.push([o,o.position.clone(),o.quaternion.clone(),o.scale.clone()]));
-  const restore=()=>{mixer.stopAllAction();for(const [o,p,q,s] of baseline){o.position.copy(p);o.quaternion.copy(q);o.scale.copy(s);}root.updateMatrixWorld(true);};
+  const panelParts = [];
+  const panelMeshes = [];
+  root.traverse(part => {
+    const id = part.userData?.c3d_part || '';
+    if (!/^(front_plate|front_housing|front_screw_\d+)$/.test(id)) return;
+    panelParts.push(part);
+    part.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      const original = mesh.material;
+      const materials = (Array.isArray(original) ? original : [original]).map(material => {
+        const glass = material.clone();
+        glass.transparent = true;
+        glass.opacity = 0.08;
+        glass.depthWrite = false;
+        return glass;
+      });
+      panelMeshes.push({mesh, original, materials, glass: Array.isArray(original) ? materials : materials[0]});
+    });
+  });
+  const restore=()=>{mixer.stopAllAction();for(const item of panelMeshes)item.mesh.material=item.original;for(const [o,p,q,s] of baseline){o.position.copy(p);o.quaternion.copy(q);o.scale.copy(s);}root.updateMatrixWorld(true);};
   let guide=null,clip=null,time=0,playing=false,active=true,direction=1,speed=1,stopAt=null,ignoreStepPauses=false;
   const listeners=onChange?[onChange]:[];
   const el=tag=>ui?document.createElement(tag):null;
@@ -26,7 +45,20 @@ function createGuidePlayer({THREE,mixer,root,clips,guides=[],clipCameras={},cont
     if(ui){const i=index();caption.textContent=`Step ${i+1} of ${guide.steps.length}: ${guide.steps[i].instruction}`;progress.value=time;play.textContent=playing?'Pause':'Play';}
     for(const fn of listeners)fn(api);
   };
-  function pose(t){restore();const a=mixer.clipAction(clip);a.reset();a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true;a.play();a.time=t;a.paused=true;mixer.update(0);root.updateMatrixWorld(true);}
+  function pose(t){restore();const a=mixer.clipAction(clip);a.reset();a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true;a.play();a.time=t;a.paused=true;mixer.update(0);
+    if (clip.name === 'run_cycle') {
+      for (const item of panelMeshes) item.mesh.material = item.glass;
+    } else if (guide.steps[0].id === 'shared_cycle') {
+      const step = guide.steps[0];
+      const fraction = Math.max(0, Math.min(1, t / 0.6, (step.endSeconds - t) / 0.6));
+      const open = fraction * fraction * (3 - 2 * fraction);
+      for (const part of panelParts) {
+        part.position.z += 0.065 * open;
+        part.position.x += 0.11 * open;
+      }
+    }
+    root.updateMatrixWorld(true);
+  }
   function seek(t,{camera=true}={}){active=true;time=Math.max(0,Math.min(t,clip.duration));pose(time);if(camera&&director){director.update(time,0,true);pose(time);}show();}
   function toggle(){active=true;direction=1;stopAt=null;if(time>=clip.duration){director?.reset();seek(0);}playing=!playing;show();}
   function reverse(){active=true;direction=-1;stopAt=null;if(time<=0)seek(clip.duration);playing=true;show();}
@@ -76,7 +108,7 @@ function createGuidePlayer({THREE,mixer,root,clips,guides=[],clipCameras={},cont
         seek(next,{camera:false});}
       director?.update(time,dt);if(active)pose(time);
     },
-    dispose(){playing=false;active=false;restore();director?.dispose();if(ui)panel.remove();}};
+    dispose(){playing=false;active=false;restore();for(const item of panelMeshes)for(const material of item.materials)material.dispose();director?.dispose();if(ui)panel.remove();}};
   if(clips.length)select(guides[0]?.clip||clips[0].name);else{if(ui)panel.remove();director?.select([],()=>director.getBounds());return null;}
   return api;
 }
